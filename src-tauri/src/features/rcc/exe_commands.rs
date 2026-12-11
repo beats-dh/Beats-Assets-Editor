@@ -257,7 +257,7 @@ pub async fn exe_apply_spell_to_disk(name: String, content: String) -> Result<Sp
                 let _ = std::fs::copy(&target, &bak);
             }
         }
-        crate::core::fs_util::write_atomic(&target, content.as_bytes()).map_err(|e| format!("Failed to write {}: {}", target.display(), e))?;
+        crate::core::fs_util::write_atomic(&target, content.as_bytes()).map_err(|e| format!("Failed to write {}: {:#}", target.display(), e))?;
 
         // Point the client at the disk copy.
         let path_patched = pe_qt_writer::patch_spell_paths_to_disk(&exe)?;

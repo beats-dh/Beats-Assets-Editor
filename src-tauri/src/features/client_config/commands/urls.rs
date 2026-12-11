@@ -31,5 +31,5 @@ pub fn get_client_urls(tibia_path: String) -> Result<ClientUrls, String> {
 #[tauri::command]
 pub fn save_client_urls(tibia_path: String, entries: Vec<IniEntry>) -> Result<(), String> {
     let path = resolve_config(&tibia_path)?;
-    write_section(&path, URLS_SECTION, &entries).map_err(|e| format!("Failed to save URLs: {}", e))
+    write_section(&path, URLS_SECTION, &entries).map_err(|e| format!("Failed to save URLs: {:#}", e))
 }

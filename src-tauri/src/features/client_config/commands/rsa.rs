@@ -60,7 +60,7 @@ pub async fn set_rsa_modulus(exe_path: String, modulus: String) -> Result<RsaSta
         let path = PathBuf::from(&exe_path);
         let mut bytes = std::fs::read(&path).map_err(|e| format!("Failed to read {}: {}", exe_path, e))?;
         let status = set_modulus(&mut bytes, &modulus)?;
-        crate::core::fs_util::write_atomic(&path, &bytes).map_err(|e| format!("Failed to write {}: {}", exe_path, e))?;
+        crate::core::fs_util::write_atomic(&path, &bytes).map_err(|e| format!("Failed to write {}: {:#}", exe_path, e))?;
         Ok(status)
     })
     .await

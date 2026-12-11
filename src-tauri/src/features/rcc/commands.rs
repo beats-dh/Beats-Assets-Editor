@@ -178,7 +178,7 @@ pub fn rcc_install_to_client() -> Result<String, String> {
         std::fs::copy(&source, &backup).map_err(|e| format!("Failed to back up original RCC: {}", e))?;
     }
 
-    crate::core::fs_util::write_atomic(&source, &output).map_err(|e| format!("Failed to install RCC: {}", e))?;
+    crate::core::fs_util::write_atomic(&source, &output).map_err(|e| format!("Failed to install RCC: {:#}", e))?;
     Ok(source.to_string_lossy().to_string())
 }
 
@@ -644,7 +644,7 @@ pub async fn rcc_install_to_client_qt(rcc_exe: Option<String>) -> Result<String,
         if !backup.exists() {
             std::fs::copy(&source, &backup).map_err(|e| format!("Failed to back up original RCC: {}", e))?;
         }
-        crate::core::fs_util::write_atomic(&source, &compiled).map_err(|e| format!("Failed to install RCC: {}", e))?;
+        crate::core::fs_util::write_atomic(&source, &compiled).map_err(|e| format!("Failed to install RCC: {:#}", e))?;
         Ok(source.to_string_lossy().to_string())
     })
     .await

@@ -61,7 +61,7 @@ pub async fn set_battleye_enabled(exe_path: String, enabled: bool) -> Result<BeS
         let path = PathBuf::from(&exe_path);
         let mut bytes = std::fs::read(&path).map_err(|e| format!("Failed to read {}: {}", exe_path, e))?;
         let status = set_enabled(&mut bytes, enabled)?;
-        crate::core::fs_util::write_atomic(&path, &bytes).map_err(|e| format!("Failed to write {}: {}", exe_path, e))?;
+        crate::core::fs_util::write_atomic(&path, &bytes).map_err(|e| format!("Failed to write {}: {:#}", exe_path, e))?;
         Ok(status)
     })
     .await

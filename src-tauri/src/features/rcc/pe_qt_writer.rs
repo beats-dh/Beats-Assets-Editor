@@ -203,7 +203,7 @@ pub fn embed_resources(exe_path: &Path, items: &[(String, Vec<u8>)]) -> Result<V
     }
 
     backup_once(exe_path, "client.original.exe")?;
-    write_atomic(exe_path, &patched).map_err(|e| format!("Failed to write binary: {}", e))?;
+    write_atomic(exe_path, &patched).map_err(|e| format!("Failed to write binary: {:#}", e))?;
     Ok(reports)
 }
 
@@ -305,7 +305,7 @@ pub fn embed_slots(exe_path: &Path, items: &[(ExeSlot, String, Vec<u8>)]) -> Res
         reports.push(embed_into_slot(&mut data, slot, name, new_raw)?);
     }
     backup_once(exe_path, "client.original.exe")?;
-    write_atomic(exe_path, &data).map_err(|e| format!("Failed to write binary: {}", e))?;
+    write_atomic(exe_path, &data).map_err(|e| format!("Failed to write binary: {:#}", e))?;
     Ok(reports)
 }
 
@@ -342,7 +342,7 @@ pub fn patch_spell_paths(exe_path: &Path) -> Result<bool, String> {
     }
 
     backup_once(exe_path, "client.original.exe")?;
-    write_atomic(exe_path, &patched).map_err(|e| format!("Failed to write binary: {}", e))?;
+    write_atomic(exe_path, &patched).map_err(|e| format!("Failed to write binary: {:#}", e))?;
     Ok(true)
 }
 
@@ -373,7 +373,7 @@ pub fn patch_spell_paths_to_disk(exe_path: &Path) -> Result<bool, String> {
     }
 
     backup_once(exe_path, "client.original.exe")?;
-    write_atomic(exe_path, &patched).map_err(|e| format!("Failed to write binary: {}", e))?;
+    write_atomic(exe_path, &patched).map_err(|e| format!("Failed to write binary: {:#}", e))?;
     Ok(true)
 }
 
