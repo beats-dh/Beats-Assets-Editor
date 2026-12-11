@@ -59,6 +59,14 @@ npx tsc --noEmit            # type-check (does not emit)
 
 `build.rs` compiles the `.proto` files via prost; `cargo check` triggers it.
 
+**Scratchpad builds:** the session scratchpad (`%TEMP%\claude\…`) is never cleaned
+automatically. A probe crate that depends on this crate must build with
+`CARGO_TARGET_DIR=src-tauri/target` (absolute path) — a fresh target in the
+scratchpad rebuilds the whole crate (one session left 17 GB behind, the 1.2 GB
+`tibia_assets_editor_lib.lib` duplicated). Delete any `target/` you created in
+the scratchpad when the task ends and report the space freed. Filter background
+build output to errors/warnings.
+
 ## Project Structure
 
 ```
