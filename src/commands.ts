@@ -190,6 +190,16 @@ export const COMMANDS = {
   MINIMAP_GET_TILE: 'minimap_get_tile',
   MINIMAP_OTMM_INFO: 'minimap_otmm_info',
   MINIMAP_RENDER_OTMM: 'minimap_render_otmm',
+  MINIMAP_LOAD_MAPDAT: 'minimap_load_mapdat',
+  MINIMAP_LIST_EXPLORED: 'minimap_list_explored',
+  MINIMAP_READ_FILE: 'minimap_read_file',
+  MINIMAP_SAVE_MARKERS: 'minimap_save_markers',
+  MINIMAP_MARKER_ICONS: 'minimap_marker_icons',
+  MINIMAP_COMMIT_EDITS: 'minimap_commit_edits',
+  MINIMAP_REPLACE_FROM_OTMM: 'minimap_replace_from_otmm',
+  MINIMAP_LIST_BACKUPS: 'minimap_list_backups',
+  MINIMAP_RESTORE_BACKUP: 'minimap_restore_backup',
+  MINIMAP_READ_IMAGE: 'minimap_read_image',
 
   // Proficiency Editor Commands
   LOAD_PROFICIENCY_FILE: 'load_proficiency_file',

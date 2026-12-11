@@ -47,6 +47,9 @@ prost-types = "0.14.4"
 lzma-rs = "0.3.0"
 xz2 = "0.1.7"
 
+# SHA-256 (Cyclopedia map tile names)
+sha2 = "0.10.9"
+
 # Image manipulation
 image = { version = "0.25.10", features = ["png", "jpeg", "bmp"] }
 

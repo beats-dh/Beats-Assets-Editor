@@ -27,6 +27,7 @@ dependencies = [
  "ruzstd",
  "serde",
  "serde_json",
+ "sha2",
  "string-interner",
  "tauri",
  "tauri-build",

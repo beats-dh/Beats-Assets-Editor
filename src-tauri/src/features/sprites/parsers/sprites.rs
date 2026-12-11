@@ -257,50 +257,7 @@ impl CatalogBackend {
     }
 
     fn decompress_lzma(&self, data: &[u8]) -> Result<Vec<u8>> {
-        if data.len() < 32 {
-            return Err(anyhow!("LZMA file too small"));
-        }
-
-        // Skip leading zeros (padding)
-        let mut offset = 0usize;
-        while offset < data.len() && data[offset] == 0 {
-            offset += 1;
-        }
-        if offset >= data.len() {
-            return Err(anyhow!("Arquivo contém apenas zeros"));
-        }
-
-        // CIP header: first non-zero byte + next 4 bytes constant (total 5 bytes)
-        if offset + 5 > data.len() {
-            return Err(anyhow!("Cabeçalho CIP incompleto (constante)"));
-        }
-        offset += 5; // skip 0x70 and next 4 bytes (0x0A FA 80 24)
-
-        // Skip 7-bit encoded LZMA size (we don't need its value)
-        while offset < data.len() {
-            let b = data[offset];
-            offset += 1;
-            if (b & 0x80) == 0 {
-                break;
-            }
-        }
-        if offset >= data.len() {
-            return Err(anyhow!("Cabeçalho CIP incompleto (tamanho 7-bit)"));
-        }
-
-        // Now at LZMA header: 5 bytes properties + 8 bytes size (CIP writes compressed size)
-        let lzma_data = &data[offset..];
-        if lzma_data.len() < 13 {
-            return Err(anyhow!("LZMA header/data muito curto"));
-        }
-
-        match crate::core::lzma::decompress(lzma_data) {
-            Ok(decompressed) => Ok(decompressed),
-            Err(e) => {
-                log::error!("Falha na descompressão LZMA após cabeçalho CIP (offset {}): {}", offset, e);
-                crate::core::lzma::decompress(data).map_err(|e2| anyhow!("Falha ao descomprimir LZMA: {}", e2))
-            }
-        }
+        crate::core::lzma::decompress_cip(data)
     }
 
     #[inline]
